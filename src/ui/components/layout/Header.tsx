@@ -2,8 +2,11 @@ import {
     AppBar, Box, Button, Drawer, IconButton, List, ListItem, ListItemButton, ListItemText, Toolbar, Typography
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
-import { Link } from 'react-router';
+import LogoutIcon from '@mui/icons-material/Logout';
+import LoginIcon from '@mui/icons-material/Login';
+import { Link, useNavigate } from 'react-router';
 import { useState } from 'react';
+import { useAuth } from '../../../contexts/AuthContext';
 
 const pages = [
     { path: '/', name: 'home' },
@@ -14,6 +17,13 @@ const pages = [
 
 const Header = () => {
     const [drawerOpen, setDrawerOpen] = useState(false);
+    const { isAuthenticated, user, logout } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+        navigate('/login');
+    };
 
     return (
         <Box>
@@ -34,13 +44,39 @@ const Header = () => {
                     </Typography>
                     <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
                         {pages.map((page) => (
-                            <Link key={page.name} to={page.path} style={{ textDecoration: 'none' }}>
-                                <Button sx={{ my: 2, color: 'white', display: 'block' }}>
-                                    {page.name}
-                                </Button>
-                            </Link>
+                            <Button
+                                key={page.name}
+                                component={Link}
+                                to={page.path}
+                                sx={{ my: 2, color: 'white', display: 'block' }}
+                            >
+                                {page.name}
+                            </Button>
                         ))}
                     </Box>
+
+                    {isAuthenticated ? (
+                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                            <Typography variant="body2">
+                                {user?.username} ({user?.role})
+                            </Typography>
+                            <Button
+                                color="inherit"
+                                startIcon={<LogoutIcon/>}
+                                onClick={handleLogout}
+                            >
+                                Logout
+                            </Button>
+                        </Box>
+                    ) : (
+                        <Button
+                            color="inherit"
+                            startIcon={<LoginIcon/>}
+                            onClick={() => navigate('/login')}
+                        >
+                            Login
+                        </Button>
+                    )}
                 </Toolbar>
             </AppBar>
             <Drawer anchor='left' open={drawerOpen} onClose={() => setDrawerOpen(false)}>
@@ -48,11 +84,9 @@ const Header = () => {
                     <List>
                         {pages.map((page) => (
                             <ListItem key={page.name} disablePadding>
-                                <Link to={page.path} style={{ textDecoration: 'none', width: '100%' }}>
-                                    <ListItemButton>
-                                        <ListItemText primary={page.name} sx={{ textTransform: 'capitalize' }}/>
-                                    </ListItemButton>
-                                </Link>
+                                <ListItemButton component={Link} to={page.path}>
+                                    <ListItemText primary={page.name} sx={{ textTransform: 'capitalize' }}/>
+                                </ListItemButton>
                             </ListItem>
                         ))}
                     </List>
