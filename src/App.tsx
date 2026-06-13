@@ -9,6 +9,7 @@ import CountriesPage from './ui/pages/CountriesPage';
 import CountryDetailsPage from './ui/pages/CountryDetailsPage';
 import LoginPage from './ui/pages/LoginPage';
 import RegisterPage from './ui/pages/RegisterPage';
+import UsersPage from './ui/pages/UsersPage';
 import ProtectedRoute from './ui/components/ProtectedRoute';
 
 function App() {
@@ -16,12 +17,12 @@ function App() {
         <BrowserRouter>
             <Routes>
                 <Route path='/' element={<Layout />}>
-                    {/* Public Routes */}
+                    {}
                     <Route index element={<HomePage />} />
                     <Route path='login' element={<LoginPage />} />
                     <Route path='register' element={<RegisterPage />} />
 
-                    {/* Protected Routes - користиме <Outlet /> */}
+                    {}
                     <Route element={<ProtectedRoute />}>
                         <Route path='accommodations' element={<AccommodationsPage />} />
                         <Route path='accommodations/:id' element={<AccommodationDetailsPage />} />
@@ -31,6 +32,9 @@ function App() {
 
                         <Route path='countries' element={<CountriesPage />} />
                         <Route path='countries/:id' element={<CountryDetailsPage />} />
+
+                        {}
+                        <Route path='users' element={<UsersPage />} />
                     </Route>
                 </Route>
             </Routes>

@@ -7,6 +7,7 @@ import SnackbarProvider from './providers/snackbarProvider';
 import AccommodationsProvider from './providers/accommodationsProvider';
 import HostsProvider from './providers/hostsProvider';
 import CountriesProvider from './providers/countriesProvider';
+import UsersProvider from './providers/usersProvider';  // ← ДОДАЈ ГО ОВА!
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
@@ -15,7 +16,9 @@ createRoot(document.getElementById('root')!).render(
                 <AccommodationsProvider>
                     <HostsProvider>
                         <CountriesProvider>
-                            <App />
+                            <UsersProvider>  {}
+                                <App />
+                            </UsersProvider>
                         </CountriesProvider>
                     </HostsProvider>
                 </AccommodationsProvider>

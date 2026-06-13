@@ -5,12 +5,11 @@ const axiosInstance = axios.create({
     headers: { 'Content-Type': 'application/json' }
 });
 
-// Add JWT token to every request
 axiosInstance.interceptors.request.use(
     (config) => {
-        const jwToken = localStorage.getItem('jwt_token');
-        if (jwToken) {
-            config.headers.Authorization = `Bearer ${jwToken}`;
+        const token = localStorage.getItem('token');
+        if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
         }
         return config;
     },
@@ -18,11 +17,13 @@ axiosInstance.interceptors.request.use(
         return Promise.reject(error);
     }
 );
+
 axiosInstance.interceptors.response.use(
     (response) => response,
     (error) => {
         if (error.response?.status === 401) {
             localStorage.removeItem('token');
+            localStorage.removeItem('user');
             window.location.href = '/login';
         }
         return Promise.reject(error);

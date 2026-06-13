@@ -1,5 +1,4 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-// import axios from 'axios';
 
 interface User {
     username: string;
@@ -18,12 +17,12 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-    const [token, setToken] = useState<string | null>(localStorage.getItem('jwt_token'));
+
+    const [token, setToken] = useState<string | null>(localStorage.getItem('token'));
     const [user, setUser] = useState<User | null>(null);
 
     useEffect(() => {
         if (token) {
-            // Decode JWT token to get user info (simple parsing, not validation)
             try {
                 const payload = JSON.parse(atob(token.split('.')[1]));
                 setUser({
@@ -38,12 +37,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }, [token]);
 
     const login = (newToken: string) => {
-        localStorage.setItem('jwt_token', newToken);
+        localStorage.setItem('token', newToken);
         setToken(newToken);
     };
 
     const logout = () => {
-        localStorage.removeItem('jwt_token');
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
         setToken(null);
         setUser(null);
     };

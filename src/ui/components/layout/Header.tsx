@@ -1,23 +1,9 @@
-import {
-    AppBar, Box, Button, Drawer, IconButton, List, ListItem, ListItemButton, ListItemText, Toolbar, Typography
-} from '@mui/material';
-import MenuIcon from '@mui/icons-material/Menu';
-import LogoutIcon from '@mui/icons-material/Logout';
-import LoginIcon from '@mui/icons-material/Login';
+import { AppBar, Toolbar, Typography, Button, Box } from '@mui/material';
 import { Link, useNavigate } from 'react-router';
-import { useState } from 'react';
 import { useAuth } from '../../../contexts/AuthContext';
 
-const pages = [
-    { path: '/', name: 'home' },
-    { path: '/accommodations', name: 'accommodations' },
-    { path: '/hosts', name: 'hosts' },
-    { path: '/countries', name: 'countries' }
-];
-
 const Header = () => {
-    const [drawerOpen, setDrawerOpen] = useState(false);
-    const { isAuthenticated, user, logout } = useAuth();
+    const { user, isAuthenticated, logout } = useAuth();
     const navigate = useNavigate();
 
     const handleLogout = () => {
@@ -26,73 +12,43 @@ const Header = () => {
     };
 
     return (
-        <Box>
-            <AppBar position='static'>
-                <Toolbar>
-                    <IconButton
-                        size='large'
-                        edge='start'
-                        color='inherit'
-                        aria-label='menu'
-                        sx={{ mr: 2, display: { md: 'none' } }}
-                        onClick={() => setDrawerOpen(true)}
-                    >
-                        <MenuIcon/>
-                    </IconButton>
-                    <Typography variant='h6' component='div' sx={{ mr: 3 }}>
-                        LAB EMT
-                    </Typography>
-                    <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
-                        {pages.map((page) => (
-                            <Button
-                                key={page.name}
-                                component={Link}
-                                to={page.path}
-                                sx={{ my: 2, color: 'white', display: 'block' }}
-                            >
-                                {page.name}
-                            </Button>
-                        ))}
-                    </Box>
+        <AppBar position='static'>
+            <Toolbar>
+                <Typography variant='h6' component={Link} to='/' sx={{ flexGrow: 0, mr: 4, textDecoration: 'none', color: 'inherit' }}>
+                    LAB EMT
+                </Typography>
 
-                    {isAuthenticated ? (
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                            <Typography variant="body2">
-                                {user?.username} ({user?.role})
-                            </Typography>
-                            <Button
-                                color="inherit"
-                                startIcon={<LogoutIcon/>}
-                                onClick={handleLogout}
-                            >
-                                Logout
-                            </Button>
-                        </Box>
-                    ) : (
-                        <Button
-                            color="inherit"
-                            startIcon={<LoginIcon/>}
-                            onClick={() => navigate('/login')}
-                        >
-                            Login
-                        </Button>
-                    )}
-                </Toolbar>
-            </AppBar>
-            <Drawer anchor='left' open={drawerOpen} onClose={() => setDrawerOpen(false)}>
-                <Box sx={{ width: 240 }} role='presentation' onClick={() => setDrawerOpen(false)}>
-                    <List>
-                        {pages.map((page) => (
-                            <ListItem key={page.name} disablePadding>
-                                <ListItemButton component={Link} to={page.path}>
-                                    <ListItemText primary={page.name} sx={{ textTransform: 'capitalize' }}/>
-                                </ListItemButton>
-                            </ListItem>
-                        ))}
-                    </List>
+                <Box sx={{ flexGrow: 1, display: 'flex', gap: 2 }}>
+                    <Button color='inherit' component={Link} to='/'>
+                        HOME
+                    </Button>
+                    <Button color='inherit' component={Link} to='/accommodations'>
+                        ACCOMMODATIONS
+                    </Button>
+                    <Button color='inherit' component={Link} to='/hosts'>
+                        HOSTS
+                    </Button>
+                    <Button color='inherit' component={Link} to='/countries'>
+                        COUNTRIES
+                    </Button>
+
+                    <Button color='inherit' component={Link} to='/users'>
+                        USERS
+                    </Button>
                 </Box>
-            </Drawer>
-        </Box>
+
+                {isAuthenticated && (
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                        <Typography variant='body2'>
+                            {user?.username} ({user?.role})
+                        </Typography>
+                        <Button color='inherit' onClick={handleLogout}>
+                            LOGOUT
+                        </Button>
+                    </Box>
+                )}
+            </Toolbar>
+        </AppBar>
     );
 };
 
